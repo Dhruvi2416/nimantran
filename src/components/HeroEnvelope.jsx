@@ -9,9 +9,7 @@ const OCCASION_KEYS = Object.keys(ENVELOPE_OCCASIONS);
 
 export function HeroEnvelope({ onCelebrate }) {
   const [occasionKey, setOccasionKey] = useState("Wedding");
-  const [customName, setCustomName] = useState(
-    ENVELOPE_OCCASIONS.Wedding.names
-  );
+  const [customName, setCustomName] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [tiltTransform, setTiltTransform] = useState("");
   const touchedRef = useRef(false);
@@ -51,7 +49,6 @@ export function HeroEnvelope({ onCelebrate }) {
   const handleOccasionChange = (key) => {
     touchedRef.current = true;
     setOccasionKey(key);
-    setCustomName(ENVELOPE_OCCASIONS[key].names);
   };
 
   const handlePointerMove = (e) => {
@@ -113,7 +110,7 @@ export function HeroEnvelope({ onCelebrate }) {
           >
             <div className="po">✦ ❋ ✦</div>
             <div className="pk">{occasion.kicker}</div>
-            <div className="pn">{customName || "Your names"}</div>
+            <div className="pn">{customName.trim() || occasion.names}</div>
             <div className="pd">{occasion.date}</div>
           </div>
           <div className="e-front" />
@@ -133,6 +130,7 @@ export function HeroEnvelope({ onCelebrate }) {
           id="ename"
           maxLength={28}
           autoComplete="off"
+          placeholder={occasion.names}
           value={customName}
           onChange={(e) => {
             touchedRef.current = true;

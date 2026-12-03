@@ -107,7 +107,7 @@ export function AuthModal({ isOpen, onClose, onToast, onLoginSuccess }) {
                 placeholder="10-digit mobile number"
                 aria-label="Mobile number"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
               />
             </div>
             <button
@@ -137,7 +137,7 @@ export function AuthModal({ isOpen, onClose, onToast, onLoginSuccess }) {
               placeholder="6-digit code"
               aria-label="OTP"
               value={otp}
-              onChange={(e) => setOtp(e.target.value)}
+              onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
             />
             <button className="full" type="button" onClick={handleVerify}>
               Verify and continue

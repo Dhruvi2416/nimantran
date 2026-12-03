@@ -1,12 +1,42 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { POPULAR_DESIGNS } from "../data/homeData";
 import { triggerPetalShower } from "../utils/celebrations";
 
 export function PopularDesigns() {
   const railRef = useRef(null);
+  const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0, moved: false });
+  const [isDragging, setIsDragging] = useState(false);
 
-  const scrollRail = (delta) => {
-    railRef.current?.scrollBy({ left: delta, behavior: "smooth" });
+  const handleMouseDown = (e) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.pageX - rail.offsetLeft,
+      scrollLeft: rail.scrollLeft,
+      moved: false,
+    };
+    setIsDragging(true);
+  };
+
+  const handleMouseMove = (e) => {
+    const state = dragStateRef.current;
+    const rail = railRef.current;
+    if (!state.isDown || !rail) return;
+    const x = e.pageX - rail.offsetLeft;
+    const delta = x - state.startX;
+    if (Math.abs(delta) > 5) {
+      state.moved = true;
+    }
+    if (state.moved) {
+      e.preventDefault();
+      rail.scrollLeft = state.scrollLeft - delta;
+    }
+  };
+
+  const stopDragging = () => {
+    dragStateRef.current.isDown = false;
+    setIsDragging(false);
   };
 
   return (
@@ -14,14 +44,18 @@ export function PopularDesigns() {
       <div className="wrap">
         <div className="head">
           <h2>Popular designs</h2>
-          <p>A few favourites to get you started. Scroll sideways to see more.</p>
+          <p>A few favourites to get you started. Swipe or drag sideways to see more.</p>
         </div>
 
         <div
           ref={railRef}
-          className="rail"
+          className={`rail${isDragging ? " dragging" : ""}`}
           tabIndex={0}
           aria-label="Popular designs"
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={stopDragging}
+          onMouseLeave={stopDragging}
         >
           {POPULAR_DESIGNS.map((design) => (
             <a
@@ -29,7 +63,15 @@ export function PopularDesigns() {
               className="pc"
               href={design.category === "Wedding" ? "#/wedding" : "#soon"}
               aria-label={design.name}
-              onClick={() => triggerPetalShower(26)}
+              draggable={false}
+              onClick={(e) => {
+                if (dragStateRef.current.moved) {
+                  e.preventDefault();
+                  dragStateRef.current.moved = false;
+                  return;
+                }
+                triggerPetalShower(26);
+              }}
             >
               <div
                 className="pcard"
@@ -54,20 +96,6 @@ export function PopularDesigns() {
         </div>
 
         <div className="railbtns">
-          <button
-            className="ib"
-            type="button"
-            onClick={() => scrollRail(-480)}
-          >
-            Previous
-          </button>
-          <button
-            className="ib"
-            type="button"
-            onClick={() => scrollRail(480)}
-          >
-            Next
-          </button>
           <a className="cta alt see-all" href="#/wedding">
             See all designs
           </a>

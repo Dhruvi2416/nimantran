@@ -53,7 +53,7 @@ export const CATEGORIES = [
     id: "anniversary",
     title: "Anniversary",
     subtitle: "Celebrate another year together",
-    emoji: "🪔",
+    emoji: "💐",
     href: "#soon",
     background: COLORS.categoryGradients.anniversary,
   },

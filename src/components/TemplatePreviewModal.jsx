@@ -19,9 +19,9 @@ export function TemplatePreviewModal({
 
   useEffect(() => {
     if (!template) return;
-    setCouple(template.couple);
-    setDate(template.date);
-    setVenue(template.venue);
+    setCouple("");
+    setDate("");
+    setVenue("");
     setLangChoice(template.language === "Bilingual" ? "English + Hindi" : "English");
     setIsPlaying(false);
     setActiveEventIdx(0);
@@ -78,22 +78,22 @@ export function TemplatePreviewModal({
                 <>
                   <div className="pk">Wedding Itinerary</div>
                   <div className="pn" style={{ fontSize: "22px" }}>
-                    {couple || "Your Names"}
+                    {couple.trim() || template.couple}
                   </div>
                   <ul className="wpevents">
                     {template.events.map((ev) => (
                       <li key={ev}>✦ {ev}</li>
                     ))}
                   </ul>
-                  <div className="wvenue">{venue || "Venue & City"}</div>
+                  <div className="wvenue">{venue.trim() || template.venue}</div>
                 </>
               ) : (
                 <>
                   <div className="po">✦ ❋ ✦</div>
                   <div className="pk">{kickerText}</div>
-                  <div className="pn">{couple || "Your Names"}</div>
-                  <div className="pd">{date || "Wedding Date"}</div>
-                  <div className="wvenue">{venue || "Venue & City"}</div>
+                  <div className="pn">{couple.trim() || template.couple}</div>
+                  <div className="pd">{date.trim() || template.date}</div>
+                  <div className="wvenue">{venue.trim() || template.venue}</div>
                 </>
               )}
 
@@ -172,6 +172,7 @@ export function TemplatePreviewModal({
               id="wp-couple"
               className="inp"
               maxLength={36}
+              placeholder={template.couple}
               value={couple}
               onChange={(e) => setCouple(e.target.value)}
             />
@@ -183,6 +184,7 @@ export function TemplatePreviewModal({
               id="wp-date"
               className="inp"
               maxLength={40}
+              placeholder={template.date}
               value={date}
               onChange={(e) => setDate(e.target.value)}
             />
@@ -194,6 +196,7 @@ export function TemplatePreviewModal({
               id="wp-venue"
               className="inp"
               maxLength={48}
+              placeholder={template.venue}
               value={venue}
               onChange={(e) => setVenue(e.target.value)}
             />
