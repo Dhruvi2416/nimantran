@@ -1,0 +1,72 @@
+/*
+ * Global color tokens for Nimantran.
+ * Imported first so every CSS file and component shares the same palette.
+ */
+:root {
+  --bg: #FFF9EC;
+  --surface: #FFFFFF;
+  --ink: #241B3A;
+  --muted: #645B7A;
+  --line: #E8DEC6;
+  --brand: #B3124F;
+  --on: #FFFFFF;
+  --gold: #F2A900;
+  --band: #241B3A;
+  --bandink: #FBEFC8;
+  --band-muted: #CFC4E6;
+  --band-tab-border: #5B4F8C;
+  --band-tab-active-ink: #241B3A;
+  --band-divider: #3A3262;
+
+  /* Shadows & overlays */
+  --shadow-dropdown: rgba(20, 10, 40, 0.18);
+  --shadow-card: rgba(20, 10, 40, 0.22);
+  --shadow-card-hover: rgba(20, 10, 40, 0.3);
+  --shadow-mini: rgba(20, 10, 40, 0.28);
+  --shadow-env: rgba(20, 10, 40, 0.35);
+  --shadow-card-inner: rgba(0, 0, 0, 0.2);
+  --shadow-seal: rgba(0, 0, 0, 0.35);
+  --seal-pulse-glow: rgba(255, 224, 138, 0.28);
+  --modal-backdrop: rgba(15, 8, 30, 0.6);
+
+  /* Fixed UI & festive accents */
+  --white: #FFFFFF;
+  --whatsapp: #1FA855;
+  --toran-border: #C98A00;
+  --env-back: #6B0E33;
+  --env-front-start: #9C1749;
+  --env-front-end: #7A0F38;
+  --env-flap-start: #B3124F;
+  --env-flap-end: #8E0E3F;
+  --seal-start: #FFE08A;
+  --seal-end: #C98A00;
+  --seal-ink: #5A1A2B;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15112B;
+    --surface: #201A3F;
+    --ink: #F6EEDC;
+    --muted: #B3A9CC;
+    --line: #3A3262;
+    --brand: #FF5C93;
+    --on: #1A0B14;
+    --band: #0D0A1E;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15112B;
+  --surface: #201A3F;
+  --ink: #F6EEDC;
+  --muted: #B3A9CC;
+  --line: #3A3262;
+  --brand: #FF5C93;
+  --on: #1A0B14;
+  --band: #0D0A1E;
+  color-scheme: dark;
+}
