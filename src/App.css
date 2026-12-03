@@ -667,12 +667,16 @@ section {
     animation: heartFloat 1.15s ease-out infinite;
 }
 
-.cat:is(:hover, :focus-visible) svg .b1 {
-    transform: translateY(-46px);
+.cat:is(:hover, :focus-visible) svg .b1-wrap {
+    transform: translateY(-42px) rotate(-10deg);
 }
 
-.cat:is(:hover, :focus-visible) svg .b2 {
-    transform: translateY(-56px);
+.cat:is(:hover, :focus-visible) svg .b2-wrap {
+    transform: translateY(-50px) rotate(10deg);
+}
+
+.cat:is(:hover, :focus-visible) svg .cake-pop {
+    animation: cakeBounce 0.65s cubic-bezier(0.3, 1.5, 0.5, 1) forwards;
 }
 
 .cat:is(:hover, :focus-visible) svg .ring {
@@ -851,6 +855,18 @@ section {
     100% {
         opacity: 0;
         transform: translate(6px, -16px) scale(1.15);
+    }
+}
+
+@keyframes cakeBounce {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    45% {
+        transform: translateY(-6px) scale(1.08);
+    }
+    100% {
+        transform: translateY(-2px) scale(1.04);
     }
 }
 

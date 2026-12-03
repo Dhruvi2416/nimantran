@@ -80,12 +80,32 @@ function CategoryIllustration({ id }) {
     case "birthday":
       return (
         <>
-          <circle className="b1" cx="18" cy="78" r="9" fill={gold} />
-          <circle className="b2" cx="102" cy="82" r="9" fill={white} />
-          <rect x="36" y="56" width="48" height="20" rx="3" fill={white} />
-          <rect x="40" y="44" width="40" height="13" rx="3" fill={gold} />
-          <rect x="58" y="30" width="4" height="14" fill={white} />
-          <path className="fl" d="M60 18Q66 25 60 31Q54 25 60 18Z" fill={flameInner} />
+          <g className="b1-wrap">
+            <path d="M18 82Q15 90 19 96" fill="none" stroke={white} strokeWidth="1.5" opacity="0.7" />
+            <circle cx="18" cy="72" r="9.5" fill={gold} />
+            <circle cx="15" cy="69" r="2" fill={white} opacity="0.55" />
+          </g>
+          <g className="b2-wrap">
+            <path d="M102 85Q105 92 101 97" fill="none" stroke={gold} strokeWidth="1.5" opacity="0.7" />
+            <circle cx="102" cy="75" r="9.5" fill={white} />
+            <circle cx="99" cy="72" r="2" fill={gold} opacity="0.55" />
+          </g>
+          <g className="cake-pop">
+            <rect x="35" y="57" width="50" height="21" rx="4" fill={white} />
+            <path d="M35 61Q41 66 47 61T59 61T71 61T85 61" fill="none" stroke={gold} strokeWidth="2.5" strokeLinecap="round" />
+            <rect x="40" y="44" width="40" height="14" rx="3" fill={gold} />
+            <rect x="58" y="30" width="4" height="14" rx="1.5" fill={white} />
+            <path className="fl" d="M60 17Q66 24 60 31Q54 24 60 17Z" fill={flameInner} />
+          </g>
+          <g transform="translate(36 28)">
+            <path className="sp sp1" d={SPARK_PATH} fill={gold} />
+          </g>
+          <g transform="translate(84 26)">
+            <path className="sp sp2" d={SPARK_PATH} fill={white} />
+          </g>
+          <g transform="translate(60 12)">
+            <path className="sp sp3" d={SPARK_PATH} fill={gold} />
+          </g>
         </>
       );
     case "engagement":

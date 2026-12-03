@@ -80,6 +80,10 @@ function App() {
     }
 
     document.title = "Nimantran – Digital invitations for every celebration";
+    if (route.section === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     if (route.section && route.section !== "soon") {
       window.requestAnimationFrame(() => {
         const el = document.getElementById(route.section);
@@ -117,6 +121,19 @@ function App() {
           y = rect.top + rect.height / 2;
         }
         triggerConfettiBurst(x, y, 24, false);
+      }
+
+      const topLink = e.target.closest?.('a[href="#top"]');
+      if (topLink) {
+        e.preventDefault();
+        setActiveModal(null);
+        setDrawerOpen(false);
+        if (window.location.hash && window.location.hash !== "#top") {
+          window.location.hash = "#top";
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
       }
 
       const soonLink = e.target.closest?.('a[href="#soon"]');
@@ -188,6 +205,7 @@ function App() {
 
   return (
     <>
+      <div id="top" />
       <Header
         cartCount={cartItems.length}
         isLoggedIn={isLoggedIn}
@@ -206,7 +224,7 @@ function App() {
 
       <MobileDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-      <main id="top">
+      <main>
         {route.page === "wedding" ? (
           <WeddingPage
             subcategorySlug={route.slug}
