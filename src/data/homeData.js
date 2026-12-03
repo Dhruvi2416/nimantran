@@ -46,6 +46,7 @@ export const CATEGORIES = [
     title: "Wedding",
     subtitle: "Invitations, save the dates, receptions",
     emoji: "💍",
+    href: "#/wedding",
     background: COLORS.categoryGradients.wedding,
   },
   {
@@ -53,6 +54,7 @@ export const CATEGORIES = [
     title: "Anniversary",
     subtitle: "Celebrate another year together",
     emoji: "🪔",
+    href: "#soon",
     background: COLORS.categoryGradients.anniversary,
   },
   {
@@ -60,6 +62,7 @@ export const CATEGORIES = [
     title: "Birthday",
     subtitle: "Fun invites for every age",
     emoji: "🎂",
+    href: "#soon",
     background: COLORS.categoryGradients.birthday,
   },
   {
@@ -67,6 +70,7 @@ export const CATEGORIES = [
     title: "Engagement",
     subtitle: "Announce the big news",
     emoji: "💫",
+    href: "#soon",
     background: COLORS.categoryGradients.engagement,
   },
   {
@@ -74,6 +78,7 @@ export const CATEGORIES = [
     title: "House Warming",
     subtitle: "Welcome guests home",
     emoji: "🏡",
+    href: "#soon",
     background: COLORS.categoryGradients.houseWarming,
   },
   {
@@ -81,6 +86,7 @@ export const CATEGORIES = [
     title: "Reception",
     subtitle: "A grand evening to remember",
     emoji: "✨",
+    href: "#/wedding/reception-video",
     background: COLORS.categoryGradients.reception,
   },
 ];

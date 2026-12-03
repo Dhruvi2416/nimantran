@@ -1217,6 +1217,505 @@ footer p {
     max-width: 90vw;
 }
 
+/* Wedding category & subcategory pages */
+.wpage {
+    padding-top: 24px;
+}
+
+.crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.crumbs a {
+    text-decoration: none;
+}
+
+.crumbs a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+}
+
+.whero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding: 26px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+    .whero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+}
+
+.wbadge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 10px;
+}
+
+.whero h1 {
+    font-size: clamp(30px, 4.5vw, 46px);
+}
+
+.whero p {
+    color: var(--muted);
+    max-width: 60ch;
+    margin: 10px 0 14px;
+}
+
+.whighlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.whchip {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+}
+
+.wcountbox {
+    flex: none;
+    text-align: center;
+    padding: 14px 22px;
+    border-radius: 16px;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+}
+
+.wcountbox strong {
+    display: block;
+    font-family: "Rozha One", Georgia, serif;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--brand);
+}
+
+.wcountbox span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.wsubnav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.wsub {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    font-weight: 600;
+    font-size: 15px;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.wsub:hover {
+    border-color: var(--brand);
+}
+
+.wsub.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on);
+}
+
+.wtoolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.wtraditions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wcontrols {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wsearch {
+    flex: 1 1 260px;
+}
+
+.wselect {
+    padding: 10px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+}
+
+.wgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 48px;
+}
+
+@media (max-width: 960px) {
+    .wgrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .wgrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.wcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.wpreviewbtn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    text-align: inherit;
+}
+
+.wcardart {
+    overflow: hidden;
+}
+
+.wcard:hover .wcardart {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 30px var(--shadow-card-hover);
+}
+
+.wformatpill {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    z-index: 2;
+}
+
+.wnewpill {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    background: var(--gold);
+    color: var(--band-tab-active-ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    z-index: 2;
+}
+
+.wvenue {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 6px;
+}
+
+.whoverhint {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    background: var(--overlay-pill);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 0.25s;
+    white-space: nowrap;
+}
+
+.wpreviewbtn:hover .whoverhint,
+.wpreviewbtn:focus-visible .whoverhint {
+    opacity: 1;
+}
+
+.wmeta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.wmetatop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.wmetatop h3 {
+    font-size: 21px;
+}
+
+.wtags {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.wprice {
+    font-family: "Rozha One", Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--brand);
+    white-space: nowrap;
+}
+
+.wdesc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    flex: 1;
+}
+
+.wactions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.wactions .ib {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+.wempty {
+    text-align: center;
+    padding: 48px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    margin-bottom: 48px;
+}
+
+.wempty p {
+    color: var(--muted);
+    margin: 8px 0 18px;
+}
+
+.wincluded {
+    margin-top: 16px;
+}
+
+.winclist {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+@media (max-width: 760px) {
+    .winclist {
+        grid-template-columns: 1fr;
+    }
+}
+
+.wincitem {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--band-tab-border);
+}
+
+.wincitem span {
+    color: var(--gold);
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.wincitem p {
+    margin: 0;
+}
+
+/* Template Preview Modal & Cart Modal */
+.box.wpreviewmodal {
+    max-width: 760px;
+}
+
+.wpgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 720px) {
+    .wpgrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.wpstage {
+    min-height: 360px;
+}
+
+.wpstage.playing {
+    animation: pulseStage 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseStage {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.018);
+    }
+}
+
+.wpevents {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.wpevents li {
+    margin: 4px 0;
+}
+
+.wpwebbar {
+    position: relative;
+    z-index: 2;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wpwebpills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.wpwebtab {
+    border: 1px solid var(--ac);
+    background: transparent;
+    color: inherit;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wpwebtab.active {
+    background: var(--ac);
+    color: var(--bg);
+}
+
+.wpplayer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.wpform h2 {
+    margin-bottom: 4px;
+}
+
+.wpcta {
+    margin-top: 12px;
+}
+
+.cartlist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.cartrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.cartrow b {
+    display: block;
+}
+
+.cartrow span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.carttotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 14px;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
     .cat svg *,
@@ -1224,7 +1723,8 @@ footer p {
     .strand,
     .env,
     .env *,
-    .rt {
+    .rt,
+    .wpstage.playing {
         animation: none !important;
         transition: none !important;
     }

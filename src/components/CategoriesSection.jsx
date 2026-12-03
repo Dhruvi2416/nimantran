@@ -140,7 +140,7 @@ export function CategoriesSection() {
             <a
               key={category.id}
               className="cat"
-              href="#soon"
+              href={category.href}
               style={{ background: category.background }}
             >
               <svg

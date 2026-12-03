@@ -1,7 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "../data/homeData";
+import { getWeddingSubcategoryHref } from "../data/weddingData";
 
-export function Header({ isLoggedIn, onCartClick, onLoginClick, onOpenDrawer }) {
+function getMenuItemHref(groupLabel, itemLabel) {
+  if (groupLabel === "Wedding") {
+    return getWeddingSubcategoryHref(itemLabel);
+  }
+  return "#soon";
+}
+
+export function Header({
+  cartCount = 0,
+  isLoggedIn,
+  onCartClick,
+  onLoginClick,
+  onOpenDrawer,
+}) {
   const [openMenu, setOpenMenu] = useState(null);
   const openedByRef = useRef(null);
   const menuRef = useRef(null);
@@ -108,7 +122,10 @@ export function Header({ isLoggedIn, onCartClick, onLoginClick, onOpenDrawer }) 
                 <ul className="dd">
                   {group.items.map((item) => (
                     <li key={item}>
-                      <a href="#soon" onClick={closeMenu}>
+                      <a
+                        href={getMenuItemHref(group.label, item)}
+                        onClick={closeMenu}
+                      >
                         {item}
                       </a>
                     </li>
@@ -120,7 +137,7 @@ export function Header({ isLoggedIn, onCartClick, onLoginClick, onOpenDrawer }) 
         </ul>
 
         <button className="ib" type="button" aria-label="Cart" onClick={onCartClick}>
-          Cart (0)
+          Cart ({cartCount})
         </button>
         <button className="ib pri" type="button" onClick={onLoginClick}>
           {isLoggedIn ? "My account" : "Login"}
@@ -149,7 +166,11 @@ export function MobileDrawer({ isOpen, onClose }) {
           <React.Fragment key={group.label}>
             <h3>{group.label}</h3>
             {group.items.map((item) => (
-              <a key={item} href="#soon">
+              <a
+                key={item}
+                href={getMenuItemHref(group.label, item)}
+                onClick={onClose}
+              >
                 {item}
               </a>
             ))}

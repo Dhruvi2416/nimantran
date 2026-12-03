@@ -158,7 +158,10 @@ export function Footer() {
             <div key={col.heading}>
               <h3>{col.heading}</h3>
               {col.links.map((label) => (
-                <a key={label} href="#soon">
+                <a
+                  key={label}
+                  href={label === "Wedding" ? "#/wedding" : "#soon"}
+                >
                   {label}
                 </a>
               ))}

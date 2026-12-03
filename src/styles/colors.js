@@ -132,6 +132,58 @@ export const COLORS = {
       accent: "#FFE08A",
     },
   },
+  weddingCards: {
+    udaipurPalace: {
+      bg: "radial-gradient(circle at 50% 0%, rgba(255,214,107,.24), transparent 55%), linear-gradient(160deg, #7A1238, #3D081D)",
+      ink: "#FFF3D6",
+      accent: "#FFD66B",
+    },
+    haldiMarigold: {
+      bg: "radial-gradient(circle at 20% 20%, rgba(255,255,255,.35), transparent 45%), linear-gradient(160deg, #FFC947, #E07A00)",
+      ink: "#4A1A00",
+      accent: "#7A2E00",
+    },
+    anandKaraj: {
+      bg: "radial-gradient(circle at 1px 1px, rgba(255,214,107,.28) 1px, transparent 1.5px) 0 0 / 18px 18px, linear-gradient(165deg, #1E3A5F, #0E1F38)",
+      ink: "#FFF5DB",
+      accent: "#F4C44E",
+    },
+    kanchipuramSilk: {
+      bg: "repeating-linear-gradient(0deg, rgba(255,214,107,.1) 0 2px, transparent 2px 12px), linear-gradient(160deg, #8A1C4A, #4B0C27)",
+      ink: "#FFF4D9",
+      accent: "#FFD166",
+    },
+    nikahCrescent: {
+      bg: "radial-gradient(circle at 80% 18%, rgba(255,224,138,.24), transparent 36%), linear-gradient(165deg, #0D5C4E, #062F28)",
+      ink: "#F6EFE0",
+      accent: "#F3C669",
+    },
+    paithaniPeacock: {
+      bg: "radial-gradient(circle at 50% 110%, rgba(255,214,107,.28) 0 32%, transparent 33%), linear-gradient(160deg, #5B2C82, #2B1045)",
+      ink: "#FFF3D6",
+      accent: "#FFD166",
+    },
+    sindoorMinimal: {
+      bg: "linear-gradient(165deg, #FFF5EB, #F5DFD0)",
+      ink: "#5C162E",
+      accent: "#B3124F",
+    },
+    sangeetDisco: {
+      bg: "radial-gradient(circle at 25% 25%, rgba(255,92,147,.32), transparent 45%), radial-gradient(circle at 80% 75%, rgba(242,169,0,.28), transparent 45%), linear-gradient(160deg, #241B3A, #0D0A1E)",
+      ink: "#FBEFC8",
+      accent: "#FF5C93",
+    },
+    ivoryFoil: {
+      bg: "radial-gradient(circle at 1px 1px, rgba(179,18,79,.15) 1px, transparent 1.5px) 0 0 / 20px 20px, linear-gradient(165deg, #FFFDF7, #F3E5C8)",
+      ink: "#3C1A28",
+      accent: "#B3124F",
+    },
+    banarasiBrocade: {
+      bg: "repeating-linear-gradient(135deg, rgba(255,224,138,.12) 0 2px, transparent 2px 12px), linear-gradient(165deg, #9B1B30, #590B1A)",
+      ink: "#FFF2D1",
+      accent: "#FFD66B",
+    },
+  },
   confetti: ["#FFD66B", "#FF6FA5", "#6BE0C0", "#8E7CFF", "#FF9A3D", "#FFFFFF"],
   petals: ["#FF8FB8", "#F7A8C4", "#E4408A", "#FFB627", "#FF8A1F", "#FFD86B"],
 };

@@ -20,7 +20,12 @@ export function IntentModal({ isOpen, onClose }) {
         <p>Pick an occasion and we’ll show the best designs.</p>
         <div>
           {CATEGORIES.slice(0, 5).map((category) => (
-            <a key={category.id} className="opt" href="#soon">
+            <a
+              key={category.id}
+              className="opt"
+              href={category.href}
+              onClick={onClose}
+            >
               <b>
                 {category.emoji} {category.title}
               </b>
@@ -141,6 +146,68 @@ export function AuthModal({ isOpen, onClose, onToast, onLoginSuccess }) {
               Change number
             </button>
           </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function CartModal({
+  isOpen,
+  items,
+  onClose,
+  onRemoveItem,
+  onCheckout,
+}) {
+  const total = items.reduce((sum, item) => sum + item.price, 0);
+
+  return (
+    <div
+      className={`modal${isOpen ? " open" : ""}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Your cart"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="box">
+        <button className="x" type="button" aria-label="Close" onClick={onClose}>
+          ×
+        </button>
+        <h2>Your cart ({items.length})</h2>
+        {items.length === 0 ? (
+          <p>Your cart is empty. Pick a wedding design to get started.</p>
+        ) : (
+          <>
+            <p>Review your selected invitation templates.</p>
+            <div className="cartlist">
+              {items.map((item) => (
+                <div key={item.id} className="cartrow">
+                  <div>
+                    <b>{item.name}</b>
+                    <span>
+                      {item.formatLabel} • ₹{item.price}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="ib"
+                    onClick={() => onRemoveItem(item.id)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="carttotal">
+              <span>Total</span>
+              <strong>₹{total}</strong>
+            </div>
+            <button type="button" className="full" onClick={onCheckout}>
+              Checkout (Demo) — ₹{total}
+            </button>
+          </>
         )}
       </div>
     </div>

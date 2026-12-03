@@ -41,6 +41,9 @@
   --seal-start: #FFE08A;
   --seal-end: #C98A00;
   --seal-ink: #5A1A2B;
+  --badge-bg: rgba(255, 249, 236, 0.9);
+  --badge-ink: #241B3A;
+  --overlay-pill: rgba(20, 10, 40, 0.55);
 
   color-scheme: light;
 }
@@ -55,6 +58,8 @@
     --brand: #FF5C93;
     --on: #1A0B14;
     --band: #0D0A1E;
+    --badge-bg: rgba(32, 26, 63, 0.92);
+    --badge-ink: #F6EEDC;
     color-scheme: dark;
   }
 }
@@ -68,5 +73,7 @@
   --brand: #FF5C93;
   --on: #1A0B14;
   --band: #0D0A1E;
+  --badge-bg: rgba(32, 26, 63, 0.92);
+  --badge-ink: #F6EEDC;
   color-scheme: dark;
 }

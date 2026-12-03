@@ -27,7 +27,7 @@ export function PopularDesigns() {
             <a
               key={design.name}
               className="pc"
-              href="#soon"
+              href={design.category === "Wedding" ? "#/wedding" : "#soon"}
               aria-label={design.name}
               onClick={() => triggerPetalShower(26)}
             >
@@ -68,7 +68,7 @@ export function PopularDesigns() {
           >
             Next
           </button>
-          <a className="cta alt see-all" href="#soon">
+          <a className="cta alt see-all" href="#/wedding">
             See all designs
           </a>
         </div>
