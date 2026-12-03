@@ -57,11 +57,22 @@ function CategoryIllustration({ id }) {
     case "engagement":
       return (
         <>
-          <circle cx="60" cy="68" r="17" fill="none" stroke={gold} strokeWidth="5" />
-          <path d="M50 40H70L77 49L60 66L43 49Z" fill={white} />
-          <path className="sp" d={SPARK_PATH} transform="translate(24 30)" fill={gold} />
-          <path className="sp" d={SPARK_PATH} transform="translate(98 26)" fill={white} />
-          <path className="sp" d={SPARK_PATH} transform="translate(94 66)" fill={gold} />
+          <g className="ring">
+            <circle cx="60" cy="68" r="17" fill="none" stroke={gold} strokeWidth="5" />
+            <path className="gem" d="M50 40H70L77 49L60 66L43 49Z" fill={white} />
+          </g>
+          <g transform="translate(26 30)">
+            <path className="sp sp1" d={SPARK_PATH} fill={gold} />
+          </g>
+          <g transform="translate(94 26)">
+            <path className="sp sp2" d={SPARK_PATH} fill={white} />
+          </g>
+          <g transform="translate(96 64)">
+            <path className="sp sp3" d={SPARK_PATH} fill={gold} />
+          </g>
+          <g transform="translate(24 64)">
+            <path className="sp sp4" d={SPARK_PATH} fill={white} />
+          </g>
         </>
       );
     case "house-warming":
@@ -79,17 +90,34 @@ function CategoryIllustration({ id }) {
     default:
       return (
         <>
-          <g transform="translate(46 46)">
+          <g transform="translate(45 48)">
             <g className="g1">
               <GobletIcon />
             </g>
           </g>
-          <g transform="translate(74 46)">
+          <g transform="translate(75 48)">
             <g className="g2">
               <GobletIcon />
             </g>
           </g>
-          <path className="sp" d={SPARK_PATH} transform="translate(60 22)" fill={gold} />
+          <g transform="translate(55 28)">
+            <circle className="bub bub1" cx="0" cy="0" r="2.5" fill={gold} />
+          </g>
+          <g transform="translate(60 22)">
+            <circle className="bub bub2" cx="0" cy="0" r="3" fill={white} />
+          </g>
+          <g transform="translate(66 29)">
+            <circle className="bub bub3" cx="0" cy="0" r="2.2" fill={gold} />
+          </g>
+          <g transform="translate(60 16)">
+            <path className="sp sp1" d={SPARK_PATH} fill={gold} />
+          </g>
+          <g transform="translate(40 20)">
+            <path className="sp sp2" d={SPARK_PATH} fill={white} />
+          </g>
+          <g transform="translate(80 20)">
+            <path className="sp sp3" d={SPARK_PATH} fill={gold} />
+          </g>
         </>
       );
   }

@@ -1,7 +1,60 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "../data/homeData";
 
 export function Header({ isLoggedIn, onCartClick, onLoginClick, onOpenDrawer }) {
+  const [openMenu, setOpenMenu] = useState(null);
+  const openedByRef = useRef(null);
+  const menuRef = useRef(null);
+
+  const closeMenu = () => {
+    openedByRef.current = null;
+    setOpenMenu(null);
+  };
+
+  useEffect(() => {
+    const handlePointerDown = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        closeMenu();
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        closeMenu();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const handleCategoryEnter = (label) => {
+    if (openMenu !== label) {
+      openedByRef.current = "hover";
+      setOpenMenu(label);
+    }
+  };
+
+  const handleCategoryClick = (label) => {
+    if (openMenu === label && openedByRef.current === "click") {
+      closeMenu();
+      return;
+    }
+    openedByRef.current = "click";
+    setOpenMenu(label);
+  };
+
+  const handleCategoryFocus = (e, label) => {
+    if (e.target.matches?.(":focus-visible")) {
+      openedByRef.current = "focus";
+      setOpenMenu(label);
+    }
+  };
+
   return (
     <header className="bar">
       <div className="wrap">
@@ -9,24 +62,61 @@ export function Header({ isLoggedIn, onCartClick, onLoginClick, onOpenDrawer }) 
           Nimantran
         </a>
 
-        <ul className="menu">
-          <li>
-            <a href="#top">Home</a>
+        <ul
+          ref={menuRef}
+          className="menu"
+          onMouseLeave={() => {
+            if (openedByRef.current === "hover") {
+              closeMenu();
+            }
+          }}
+          onBlur={(e) => {
+            if (
+              menuRef.current &&
+              !menuRef.current.contains(e.relatedTarget)
+            ) {
+              closeMenu();
+            }
+          }}
+        >
+          <li
+            onMouseEnter={() => {
+              closeMenu();
+            }}
+          >
+            <a href="#top" onClick={closeMenu}>
+              Home
+            </a>
           </li>
-          {NAV_ITEMS.map((group) => (
-            <li key={group.label}>
-              <button type="button" aria-haspopup="true">
-                {group.label} ▾
-              </button>
-              <ul className="dd">
-                {group.items.map((item) => (
-                  <li key={item}>
-                    <a href="#soon">{item}</a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
+          {NAV_ITEMS.map((group) => {
+            const isOpen = openMenu === group.label;
+            return (
+              <li
+                key={group.label}
+                className={isOpen ? "open" : undefined}
+                onMouseEnter={() => handleCategoryEnter(group.label)}
+                onFocus={(e) => handleCategoryFocus(e, group.label)}
+              >
+                <button
+                  type="button"
+                  aria-haspopup="true"
+                  aria-expanded={isOpen}
+                  onClick={() => handleCategoryClick(group.label)}
+                >
+                  {group.label} ▾
+                </button>
+                <ul className="dd">
+                  {group.items.map((item) => (
+                    <li key={item}>
+                      <a href="#soon" onClick={closeMenu}>
+                        {item}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
         </ul>
 
         <button className="ib" type="button" aria-label="Cart" onClick={onCartClick}>
