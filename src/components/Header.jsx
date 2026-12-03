@@ -1,12 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "../data/homeData";
-import { getWeddingSubcategoryHref } from "../data/weddingData";
+import { getCategoryItemHref } from "../data/celebrationCatalogData";
 
 function getMenuItemHref(groupLabel, itemLabel) {
-  if (groupLabel === "Wedding") {
-    return getWeddingSubcategoryHref(itemLabel);
-  }
-  return "#soon";
+  return getCategoryItemHref(groupLabel, itemLabel);
 }
 
 export function Header({

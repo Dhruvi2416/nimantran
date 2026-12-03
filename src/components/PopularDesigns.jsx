@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { POPULAR_DESIGNS } from "../data/homeData";
+import { getCategoryItemHref } from "../data/celebrationCatalogData";
 import { triggerPetalShower } from "../utils/celebrations";
 
 export function PopularDesigns() {
@@ -61,7 +62,7 @@ export function PopularDesigns() {
             <a
               key={design.name}
               className="pc"
-              href={design.category === "Wedding" ? "#/wedding" : "#soon"}
+              href={getCategoryItemHref(design.category, "All")}
               aria-label={design.name}
               draggable={false}
               onClick={(e) => {

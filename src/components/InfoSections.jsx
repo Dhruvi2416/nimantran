@@ -8,6 +8,7 @@ import {
   TRUST_ITEMS,
   WHY_FEATURES,
 } from "../data/homeData";
+import { getCategoryItemHref } from "../data/celebrationCatalogData";
 
 const TAB_KEYS = Object.keys(FORMAT_TABS);
 
@@ -160,7 +161,11 @@ export function Footer() {
               {col.links.map((label) => (
                 <a
                   key={label}
-                  href={label === "Wedding" ? "#/wedding" : "#soon"}
+                  href={
+                    col.heading === "Explore"
+                      ? getCategoryItemHref(label, "All")
+                      : "#soon"
+                  }
                 >
                   {label}
                 </a>

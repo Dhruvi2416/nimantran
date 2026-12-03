@@ -14,33 +14,21 @@ import {
   TrustStrip,
 } from "./components/InfoSections";
 import { AuthModal, CartModal, IntentModal, Toast } from "./components/Modals";
-import { WeddingPage } from "./components/WeddingPage";
+import { CategoryPage } from "./components/CategoryPage";
 import { TemplatePreviewModal } from "./components/TemplatePreviewModal";
-import { WEDDING_SUBCATEGORY_MAP } from "./data/weddingData";
+import {
+  CATEGORY_CATALOG,
+  parseCatalogRoute,
+} from "./data/celebrationCatalogData";
 import { triggerConfettiBurst, triggerPetalShower } from "./utils/celebrations";
-
-function parseRoute(hash) {
-  const clean = (hash || "").replace(/^#/, "");
-  if (clean === "/wedding" || clean === "/wedding/all") {
-    return { page: "wedding", slug: "all" };
-  }
-  if (clean.startsWith("/wedding/")) {
-    const slug = clean.slice("/wedding/".length);
-    return {
-      page: "wedding",
-      slug: WEDDING_SUBCATEGORY_MAP[slug] ? slug : "all",
-    };
-  }
-  return { page: "home", section: clean };
-}
 
 function App() {
   const [route, setRoute] = useState(() =>
-    parseRoute(typeof window !== "undefined" ? window.location.hash : "")
+    parseCatalogRoute(typeof window !== "undefined" ? window.location.hash : "")
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeModal, setActiveModal] = useState(null);
-  const [previewTemplate, setPreviewTemplate] = useState(null);
+  const [previewState, setPreviewState] = useState(null);
   const [cartItems, setCartItems] = useState([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
@@ -61,10 +49,10 @@ function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      setRoute(parseRoute(window.location.hash));
+      setRoute(parseCatalogRoute(window.location.hash));
       setDrawerOpen(false);
       setActiveModal(null);
-      setPreviewTemplate(null);
+      setPreviewState(null);
     };
 
     window.addEventListener("hashchange", handleHashChange);
@@ -72,9 +60,10 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (route.page === "wedding") {
-      const sub = WEDDING_SUBCATEGORY_MAP[route.slug];
-      document.title = `${sub ? sub.title : "Wedding Invitations"} – Nimantran`;
+    if (route.page === "category") {
+      const category = CATEGORY_CATALOG[route.categorySlug];
+      const sub = category?.subcategories.find((s) => s.slug === route.subSlug);
+      document.title = `${sub ? sub.title : category?.title || "Designs"} – Nimantran`;
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -106,7 +95,7 @@ function App() {
       if (e.key === "Escape") {
         setActiveModal(null);
         setDrawerOpen(false);
-        setPreviewTemplate(null);
+        setPreviewState(null);
       }
     };
 
@@ -198,7 +187,7 @@ function App() {
   };
 
   const handleDemoPurchase = (template) => {
-    setPreviewTemplate(null);
+    setPreviewState(null);
     triggerPetalShower(45);
     showToast(`Preview unlocked for ${template.name} (demo)! 🎉`);
   };
@@ -225,11 +214,14 @@ function App() {
       <MobileDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
       <main>
-        {route.page === "wedding" ? (
-          <WeddingPage
-            subcategorySlug={route.slug}
+        {route.page === "category" ? (
+          <CategoryPage
+            categorySlug={route.categorySlug}
+            subcategorySlug={route.subSlug}
             cartIds={cartIds}
-            onPreviewTemplate={(template) => setPreviewTemplate(template)}
+            onPreviewTemplate={(template, category) =>
+              setPreviewState({ template, category })
+            }
             onAddToCart={handleAddToCart}
           />
         ) : (
@@ -270,9 +262,12 @@ function App() {
       />
 
       <TemplatePreviewModal
-        template={previewTemplate}
-        inCart={previewTemplate ? cartIds.has(previewTemplate.id) : false}
-        onClose={() => setPreviewTemplate(null)}
+        template={previewState?.template || null}
+        categoryMeta={previewState?.category || null}
+        inCart={
+          previewState?.template ? cartIds.has(previewState.template.id) : false
+        }
+        onClose={() => setPreviewState(null)}
         onAddToCart={handleAddToCart}
         onDemoPurchase={handleDemoPurchase}
       />

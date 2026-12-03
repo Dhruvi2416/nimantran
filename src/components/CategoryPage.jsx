@@ -1,42 +1,43 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  WEDDING_SUBCATEGORIES,
-  WEDDING_SUBCATEGORY_MAP,
-  WEDDING_TEMPLATES,
-  WEDDING_TRADITIONS,
-} from "../data/weddingData";
+import { CATEGORY_CATALOG } from "../data/celebrationCatalogData";
 
-export function WeddingPage({
+export function CategoryPage({
+  categorySlug = "wedding",
   subcategorySlug = "all",
   cartIds,
   onPreviewTemplate,
   onAddToCart,
 }) {
-  const [tradition, setTradition] = useState("All traditions");
+  const category = CATEGORY_CATALOG[categorySlug] || CATEGORY_CATALOG.wedding;
+  const activeSub =
+    category.subcategories.find((sub) => sub.slug === subcategorySlug) ||
+    category.subcategories[0];
+
+  const [selectedFilter, setSelectedFilter] = useState(category.defaultFilter);
   const [language, setLanguage] = useState("All");
   const [sortBy, setSortBy] = useState("popular");
   const [search, setSearch] = useState("");
 
-  const activeCategory =
-    WEDDING_SUBCATEGORY_MAP[subcategorySlug] || WEDDING_SUBCATEGORIES[0];
-
   useEffect(() => {
-    setTradition("All traditions");
+    setSelectedFilter(category.defaultFilter);
     setLanguage("All");
     setSearch("");
-  }, [subcategorySlug]);
+  }, [category.slug, category.defaultFilter, subcategorySlug]);
 
   const filteredTemplates = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    const list = WEDDING_TEMPLATES.filter((item) => {
-      if (
-        activeCategory.slug !== "all" &&
-        item.subcategory !== activeCategory.slug
-      ) {
-        return false;
+    const list = category.templates.filter((item) => {
+      if (activeSub.slug !== "all") {
+        const matchesSub =
+          item.subcategory === activeSub.slug ||
+          item.alsoMatches?.includes(activeSub.slug);
+        if (!matchesSub) return false;
       }
-      if (tradition !== "All traditions" && item.tradition !== tradition) {
+      if (
+        selectedFilter !== category.defaultFilter &&
+        item.tradition !== selectedFilter
+      ) {
         return false;
       }
       if (language !== "All" && item.language !== language) {
@@ -68,10 +69,17 @@ export function WeddingPage({
       }
       return b.popularity - a.popularity;
     });
-  }, [activeCategory.slug, tradition, language, sortBy, search]);
+  }, [
+    category,
+    activeSub.slug,
+    selectedFilter,
+    language,
+    sortBy,
+    search,
+  ]);
 
   const resetFilters = () => {
-    setTradition("All traditions");
+    setSelectedFilter(category.defaultFilter);
     setLanguage("All");
     setSortBy("popular");
     setSearch("");
@@ -83,24 +91,24 @@ export function WeddingPage({
         <nav className="crumbs" aria-label="Breadcrumb">
           <a href="#top">Home</a>
           <span aria-hidden="true">/</span>
-          {activeCategory.slug === "all" ? (
-            <span aria-current="page">Wedding</span>
+          {activeSub.slug === "all" ? (
+            <span aria-current="page">{category.title}</span>
           ) : (
             <>
-              <a href="#/wedding">Wedding</a>
+              <a href={`#/${category.slug}`}>{category.title}</a>
               <span aria-hidden="true">/</span>
-              <span aria-current="page">{activeCategory.label}</span>
+              <span aria-current="page">{activeSub.label}</span>
             </>
           )}
         </nav>
 
         <div className="whero">
           <div>
-            <span className="wbadge">{activeCategory.badge}</span>
-            <h1>{activeCategory.title}</h1>
-            <p>{activeCategory.subtitle}</p>
+            <span className="wbadge">{activeSub.badge}</span>
+            <h1>{activeSub.title}</h1>
+            <p>{activeSub.subtitle}</p>
             <div className="whighlights">
-              {activeCategory.highlights.map((item) => (
+              {activeSub.highlights.map((item) => (
                 <span key={item} className="whchip">
                   ✦ {item}
                 </span>
@@ -115,9 +123,9 @@ export function WeddingPage({
           </div>
         </div>
 
-        <nav className="wsubnav" aria-label="Wedding formats">
-          {WEDDING_SUBCATEGORIES.map((sub) => {
-            const isCurrent = sub.slug === activeCategory.slug;
+        <nav className="wsubnav" aria-label={`${category.title} formats`}>
+          {category.subcategories.map((sub) => {
+            const isCurrent = sub.slug === activeSub.slug;
             return (
               <a
                 key={sub.slug}
@@ -132,16 +140,20 @@ export function WeddingPage({
         </nav>
 
         <div className="wtoolbar">
-          <div className="wtraditions" role="group" aria-label="Filter by tradition">
-            {WEDDING_TRADITIONS.map((item) => (
+          <div
+            className="wtraditions"
+            role="group"
+            aria-label={`Filter by ${category.filterLabel}`}
+          >
+            {category.filterOptions.map((option) => (
               <button
-                key={item}
+                key={option}
                 type="button"
                 className="ec"
-                aria-pressed={tradition === item}
-                onClick={() => setTradition(item)}
+                aria-pressed={selectedFilter === option}
+                onClick={() => setSelectedFilter(option)}
               >
-                {item}
+                {option}
               </button>
             ))}
           </div>
@@ -150,8 +162,8 @@ export function WeddingPage({
             <input
               type="search"
               className="einp wsearch"
-              placeholder="Search designs, rituals, or city..."
-              aria-label="Search wedding templates"
+              placeholder={`Search ${category.title.toLowerCase()} designs, theme, or city...`}
+              aria-label={`Search ${category.title.toLowerCase()} templates`}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -181,9 +193,9 @@ export function WeddingPage({
 
         {filteredTemplates.length === 0 ? (
           <div className="wempty">
-            <h2>No matching wedding designs</h2>
+            <h2>No matching {category.title.toLowerCase()} designs</h2>
             <p>
-              Try clearing your search or choosing another tradition or format.
+              Try clearing your search or choosing another {category.filterLabel} or format.
             </p>
             <button type="button" className="ib pri" onClick={resetFilters}>
               Reset filters
@@ -199,7 +211,7 @@ export function WeddingPage({
                     type="button"
                     className="wpreviewbtn"
                     aria-label={`Preview ${template.name}`}
-                    onClick={() => onPreviewTemplate(template)}
+                    onClick={() => onPreviewTemplate(template, category)}
                   >
                     <div
                       className="pcard wcardart"
@@ -236,7 +248,7 @@ export function WeddingPage({
                       <button
                         type="button"
                         className="ib"
-                        onClick={() => onPreviewTemplate(template)}
+                        onClick={() => onPreviewTemplate(template, category)}
                       >
                         Preview
                       </button>
@@ -259,14 +271,14 @@ export function WeddingPage({
       <section className="band wincluded">
         <div className="wrap">
           <div className="head">
-            <h2>Included with {activeCategory.title}</h2>
+            <h2>Included with {activeSub.title}</h2>
             <p>
-              Designed for effortless Indian wedding planning—preview everything
-              for free before you pay.
+              Designed for effortless Indian celebrations—preview everything for
+              free before you pay.
             </p>
           </div>
           <div className="winclist">
-            {activeCategory.included.map((point) => (
+            {activeSub.included.map((point) => (
               <div key={point} className="wincitem">
                 <span>✦</span>
                 <p>{point}</p>

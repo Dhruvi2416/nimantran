@@ -54,7 +54,7 @@ export const CATEGORIES = [
     title: "Anniversary",
     subtitle: "Celebrate another year together",
     emoji: "💐",
-    href: "#soon",
+    href: "#/anniversary",
     background: COLORS.categoryGradients.anniversary,
   },
   {
@@ -62,7 +62,7 @@ export const CATEGORIES = [
     title: "Birthday",
     subtitle: "Fun invites for every age",
     emoji: "🎂",
-    href: "#soon",
+    href: "#/birthday",
     background: COLORS.categoryGradients.birthday,
   },
   {
@@ -70,7 +70,7 @@ export const CATEGORIES = [
     title: "Engagement",
     subtitle: "Announce the big news",
     emoji: "💫",
-    href: "#soon",
+    href: "#/engagement",
     background: COLORS.categoryGradients.engagement,
   },
   {
@@ -78,7 +78,7 @@ export const CATEGORIES = [
     title: "House Warming",
     subtitle: "Welcome guests home",
     emoji: "🏡",
-    href: "#soon",
+    href: "#/house-warming",
     background: COLORS.categoryGradients.houseWarming,
   },
   {

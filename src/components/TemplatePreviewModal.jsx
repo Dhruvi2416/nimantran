@@ -1,8 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { WEDDING_SUBCATEGORY_MAP } from "../data/weddingData";
+import { CATEGORY_CATALOG } from "../data/celebrationCatalogData";
+
+const BILINGUAL_KICKERS = {
+  "Shubh Vivah": "शुभ विवाह • Shubh Vivah",
+  "Sagai Ceremony": "सगाई • Sagai Ceremony",
+  "Griha Pravesh": "गृह प्रवेश • Griha Pravesh",
+  "25 Years Together": "25 वर्ष • 25 Years Together",
+};
 
 export function TemplatePreviewModal({
   template,
+  categoryMeta,
   inCart,
   onClose,
   onAddToCart,
@@ -31,14 +39,17 @@ export function TemplatePreviewModal({
 
   if (!template) return null;
 
-  const isVideo = template.subcategory.includes("video");
+  const isVideo = template.subcategory.includes("video") || template.formatLabel.includes("Video");
   const isWebsite = template.subcategory === "website-invitation";
-  const isPdf = template.subcategory === "pdf-invitation";
-  const subInfo = WEDDING_SUBCATEGORY_MAP[template.subcategory];
+  const isPdf = template.subcategory === "pdf-invitation" || template.formatLabel.includes("PDF");
+  const category = categoryMeta || CATEGORY_CATALOG.wedding;
+  const subInfo = category.subcategories.find(
+    (sub) => sub.slug === template.subcategory
+  );
 
   const kickerText =
-    langChoice.includes("Hindi") && template.kicker === "Shubh Vivah"
-      ? "शुभ विवाह • Shubh Vivah"
+    langChoice.includes("Hindi") && BILINGUAL_KICKERS[template.kicker]
+      ? BILINGUAL_KICKERS[template.kicker]
       : template.kicker;
 
   return (
@@ -76,7 +87,7 @@ export function TemplatePreviewModal({
 
               {isPdf && pdfPage === 2 ? (
                 <>
-                  <div className="pk">Wedding Itinerary</div>
+                  <div className="pk">Celebration Itinerary</div>
                   <div className="pn" style={{ fontSize: "22px" }}>
                     {couple.trim() || template.couple}
                   </div>
@@ -158,7 +169,9 @@ export function TemplatePreviewModal({
           </div>
 
           <div className="wpform">
-            <span className="wbadge">{subInfo?.label || "Wedding"}</span>
+            <span className="wbadge">
+              {category.title} • {subInfo?.label || template.formatLabel}
+            </span>
             <h2>{template.name}</h2>
             <p>
               {template.tradition} • {template.formatLabel} •{" "}
@@ -166,7 +179,7 @@ export function TemplatePreviewModal({
             </p>
 
             <label className="el" htmlFor="wp-couple">
-              Couple names
+              {category.nameFieldLabel || "Couple names"}
             </label>
             <input
               id="wp-couple"
@@ -178,7 +191,7 @@ export function TemplatePreviewModal({
             />
 
             <label className="el" htmlFor="wp-date">
-              Date &amp; timing
+              {category.dateFieldLabel || "Date & timing"}
             </label>
             <input
               id="wp-date"
@@ -190,7 +203,7 @@ export function TemplatePreviewModal({
             />
 
             <label className="el" htmlFor="wp-venue">
-              Venue &amp; city
+              {category.venueFieldLabel || "Venue & city"}
             </label>
             <input
               id="wp-venue"
