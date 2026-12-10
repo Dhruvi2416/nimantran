@@ -8,7 +8,7 @@ function getMenuItemHref(groupLabel, itemLabel) {
 
 export function Header({
   cartCount = 0,
-  isLoggedIn,
+  user = null,
   onCartClick,
   onLoginClick,
   onOpenDrawer,
@@ -136,9 +136,34 @@ export function Header({
         <button className="ib" type="button" aria-label="Cart" onClick={onCartClick}>
           Cart ({cartCount})
         </button>
-        <button className="ib pri" type="button" onClick={onLoginClick}>
-          {isLoggedIn ? "My account" : "Login"}
-        </button>
+        {user ? (
+          <button
+            className="ib pri userbtn-icon"
+            type="button"
+            aria-label={`Account: ${user.displayName || user.email || "My account"}`}
+            title={user.displayName || user.email || "My account"}
+            onClick={onLoginClick}
+          >
+            {user.photoURL ? (
+              <img
+                className="userbtn-avatar"
+                src={user.photoURL}
+                alt={user.displayName || "Profile"}
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <span>
+                {(user.displayName || user.email || "N")
+                  .charAt(0)
+                  .toUpperCase()}
+              </span>
+            )}
+          </button>
+        ) : (
+          <button className="ib pri" type="button" onClick={onLoginClick}>
+            Login
+          </button>
+        )}
         <button
           className="ib burger"
           type="button"

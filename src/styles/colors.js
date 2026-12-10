@@ -284,6 +284,12 @@ export const COLORS = {
   },
   confetti: ["#FFD66B", "#FF6FA5", "#6BE0C0", "#8E7CFF", "#FF9A3D", "#FFFFFF"],
   petals: ["#FF8FB8", "#F7A8C4", "#E4408A", "#FFB627", "#FF8A1F", "#FFD86B"],
+  google: {
+    blue: "#4285F4",
+    green: "#34A853",
+    yellow: "#FBBC05",
+    red: "#EA4335",
+  },
 };
 
 export default COLORS;

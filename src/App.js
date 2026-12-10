@@ -20,6 +20,7 @@ import {
   CATEGORY_CATALOG,
   parseCatalogRoute,
 } from "./data/celebrationCatalogData";
+import { subscribeToAuthState } from "./services/firebaseAuth";
 import { triggerConfettiBurst, triggerPetalShower } from "./utils/celebrations";
 
 function App() {
@@ -30,7 +31,7 @@ function App() {
   const [activeModal, setActiveModal] = useState(null);
   const [previewState, setPreviewState] = useState(null);
   const [cartItems, setCartItems] = useState([]);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [user, setUser] = useState(null);
   const [toastMessage, setToastMessage] = useState("");
   const toastTimerRef = useRef(null);
 
@@ -82,6 +83,12 @@ function App() {
       });
     }
   }, [route]);
+
+  useEffect(() => {
+    return subscribeToAuthState((nextUser) => {
+      setUser(nextUser);
+    });
+  }, []);
 
   useEffect(() => {
     window.onPurchaseComplete = () => triggerPetalShower(45);
@@ -197,7 +204,7 @@ function App() {
       <div id="top" />
       <Header
         cartCount={cartItems.length}
-        isLoggedIn={isLoggedIn}
+        user={user}
         onCartClick={() => {
           if (cartItems.length === 0) {
             showToast("Your cart is empty.");
@@ -248,9 +255,9 @@ function App() {
 
       <AuthModal
         isOpen={activeModal === "auth"}
+        user={user}
         onClose={() => setActiveModal(null)}
         onToast={showToast}
-        onLoginSuccess={() => setIsLoggedIn(true)}
       />
 
       <CartModal

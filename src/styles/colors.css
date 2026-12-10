@@ -44,6 +44,8 @@
   --badge-bg: rgba(255, 249, 236, 0.9);
   --badge-ink: #241B3A;
   --overlay-pill: rgba(20, 10, 40, 0.55);
+  --error-bg: rgba(179, 18, 79, 0.1);
+  --error-ink: #9E0E44;
 
   color-scheme: light;
 }
@@ -60,6 +62,8 @@
     --band: #0D0A1E;
     --badge-bg: rgba(32, 26, 63, 0.92);
     --badge-ink: #F6EEDC;
+    --error-bg: rgba(255, 92, 147, 0.16);
+    --error-ink: #FFB3CC;
     color-scheme: dark;
   }
 }
@@ -75,5 +79,7 @@
   --band: #0D0A1E;
   --badge-bg: rgba(32, 26, 63, 0.92);
   --badge-ink: #F6EEDC;
+  --error-bg: rgba(255, 92, 147, 0.16);
+  --error-ink: #FFB3CC;
   color-scheme: dark;
 }
