@@ -32,12 +32,29 @@ function CategoryIllustration({ id }) {
             d="M60 24C53 14 44 22 52 30L60 38L68 30C76 22 67 14 60 24Z"
             fill={white}
           />
+          <g transform="translate(20 28)">
+            <path className="sp sp1" d={SPARK_PATH} fill={gold} />
+          </g>
+          <g transform="translate(100 28)">
+            <path className="sp sp2" d={SPARK_PATH} fill={white} />
+          </g>
+          <g transform="translate(18 70)">
+            <path className="sp sp3" d={SPARK_PATH} fill={white} />
+          </g>
+          <g transform="translate(102 70)">
+            <path className="sp sp4" d={SPARK_PATH} fill={gold} />
+          </g>
+          <g transform="translate(40 18)">
+            <path className="sp sp2" d={SPARK_PATH} fill={flameInner} />
+          </g>
+          <g transform="translate(80 18)">
+            <path className="sp sp3" d={SPARK_PATH} fill={gold} />
+          </g>
         </>
       );
     case "anniversary":
       return (
         <>
-          <circle className="glow" cx="60" cy="50" r="30" fill={gold} />
           <path
             d="M30 76Q60 90 90 76"
             fill="none"
