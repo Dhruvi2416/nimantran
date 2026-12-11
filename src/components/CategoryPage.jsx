@@ -1,5 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { CATEGORY_CATALOG } from "../data/celebrationCatalogData";
+import {
+  getBilingualCouple,
+  getBilingualDate,
+  getBilingualFormatLabel,
+  getBilingualKicker,
+  getBilingualVenue,
+} from "../data/languageData";
 
 export function CategoryPage({
   categorySlug = "wedding",
@@ -205,13 +212,23 @@ export function CategoryPage({
           <div className="wgrid">
             {filteredTemplates.map((template) => {
               const inCart = cartIds.has(template.id);
+              const showHindi = language === "Bilingual";
+              const coupleLine = getBilingualCouple(template.couple, showHindi);
+              const dateLine = getBilingualDate(template.date, showHindi);
+              const venueLine = getBilingualVenue(template.venue, showHindi);
               return (
                 <article key={template.id} className="wcard">
                   <button
                     type="button"
                     className="wpreviewbtn"
                     aria-label={`Preview ${template.name}`}
-                    onClick={() => onPreviewTemplate(template, category)}
+                    onClick={() =>
+                      onPreviewTemplate(
+                        template,
+                        category,
+                        showHindi ? "English + Hindi" : undefined
+                      )
+                    }
                   >
                     <div
                       className="pcard wcardart"
@@ -222,14 +239,46 @@ export function CategoryPage({
                         "--bs": template.borderStyle,
                       }}
                     >
-                      <span className="wformatpill">{template.formatLabel}</span>
-                      {template.isNew && <span className="wnewpill">New</span>}
+                      <span className="wformatpill">
+                        {getBilingualFormatLabel(template.formatLabel, showHindi)}
+                      </span>
+                      {template.isNew && (
+                        <span className="wnewpill">
+                          {showHindi ? "नया • New" : "New"}
+                        </span>
+                      )}
                       <div className="po">✦ ❋ ✦</div>
-                      <div className="pk">{template.kicker}</div>
-                      <div className="pn">{template.couple}</div>
-                      <div className="pd">{template.date}</div>
-                      <div className="wvenue">{template.venue}</div>
-                      <span className="whoverhint">Preview &amp; customize</span>
+                      <div className="pk">
+                        {getBilingualKicker(template.kicker, showHindi)}
+                      </div>
+                      <div className="pn">
+                        {coupleLine.primary}
+                        {coupleLine.secondary && (
+                          <span className="wpen-sub">{coupleLine.secondary}</span>
+                        )}
+                      </div>
+                      <div className="pd">
+                        {dateLine.primary}
+                        {dateLine.secondary && (
+                          <span className="wpen-sub">{dateLine.secondary}</span>
+                        )}
+                      </div>
+                      <div className="wvenue">
+                        {venueLine.primary}
+                        {venueLine.secondary && (
+                          <span className="wpen-sub">{venueLine.secondary}</span>
+                        )}
+                      </div>
+                      {showHindi && (
+                        <div className="wphindi-note">
+                          सपरिवार सादर निमंत्रण • Warmly Invited
+                        </div>
+                      )}
+                      <span className="whoverhint">
+                        {showHindi
+                          ? "देखें एवं बदलें • Preview & customize"
+                          : "Preview & customize"}
+                      </span>
                     </div>
                   </button>
 
@@ -248,7 +297,13 @@ export function CategoryPage({
                       <button
                         type="button"
                         className="ib"
-                        onClick={() => onPreviewTemplate(template, category)}
+                        onClick={() =>
+                          onPreviewTemplate(
+                            template,
+                            category,
+                            showHindi ? "English + Hindi" : undefined
+                          )
+                        }
                       >
                         Preview
                       </button>

@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { CATEGORY_CATALOG } from "../data/celebrationCatalogData";
-
-const BILINGUAL_KICKERS = {
-  "Shubh Vivah": "शुभ विवाह • Shubh Vivah",
-  "Sagai Ceremony": "सगाई • Sagai Ceremony",
-  "Griha Pravesh": "गृह प्रवेश • Griha Pravesh",
-  "25 Years Together": "25 वर्ष • 25 Years Together",
-};
+import {
+  getBilingualCouple,
+  getBilingualDate,
+  getBilingualEvent,
+  getBilingualFormatLabel,
+  getBilingualKicker,
+  getBilingualVenue,
+} from "../data/languageData";
 
 export function TemplatePreviewModal({
   template,
   categoryMeta,
+  preferredLanguage,
   inCart,
   onClose,
   onAddToCart,
@@ -30,12 +32,15 @@ export function TemplatePreviewModal({
     setCouple("");
     setDate("");
     setVenue("");
-    setLangChoice(template.language === "Bilingual" ? "English + Hindi" : "English");
+    setLangChoice(
+      preferredLanguage ||
+        (template.language === "Bilingual" ? "English + Hindi" : "English")
+    );
     setIsPlaying(false);
     setActiveEventIdx(0);
     setPdfPage(1);
     setRsvpSent(false);
-  }, [template]);
+  }, [template, preferredLanguage]);
 
   if (!template) return null;
 
@@ -47,10 +52,16 @@ export function TemplatePreviewModal({
     (sub) => sub.slug === template.subcategory
   );
 
-  const kickerText =
-    langChoice.includes("Hindi") && BILINGUAL_KICKERS[template.kicker]
-      ? BILINGUAL_KICKERS[template.kicker]
-      : template.kicker;
+  const isHindi = langChoice.includes("Hindi");
+  const rawCouple = couple.trim() || template.couple;
+  const rawDate = date.trim() || template.date;
+  const rawVenue = venue.trim() || template.venue;
+
+  const kickerText = getBilingualKicker(template.kicker, isHindi);
+  const coupleLine = getBilingualCouple(rawCouple, isHindi);
+  const dateLine = getBilingualDate(rawDate, isHindi);
+  const venueLine = getBilingualVenue(rawVenue, isHindi);
+  const formatEventLabel = (ev) => getBilingualEvent(ev, isHindi);
 
   return (
     <div
@@ -83,28 +94,62 @@ export function TemplatePreviewModal({
                 "--bs": template.borderStyle,
               }}
             >
-              <span className="wformatpill">{template.formatLabel}</span>
+              <span className="wformatpill">
+                {getBilingualFormatLabel(template.formatLabel, isHindi)}
+              </span>
 
               {isPdf && pdfPage === 2 ? (
                 <>
-                  <div className="pk">Celebration Itinerary</div>
+                  <div className="pk">
+                    {isHindi
+                      ? "समारोह कार्यक्रम • Celebration Itinerary"
+                      : "Celebration Itinerary"}
+                  </div>
                   <div className="pn" style={{ fontSize: "22px" }}>
-                    {couple.trim() || template.couple}
+                    {coupleLine.primary}
+                    {coupleLine.secondary && (
+                      <span className="wpen-sub">{coupleLine.secondary}</span>
+                    )}
                   </div>
                   <ul className="wpevents">
                     {template.events.map((ev) => (
-                      <li key={ev}>✦ {ev}</li>
+                      <li key={ev}>✦ {formatEventLabel(ev)}</li>
                     ))}
                   </ul>
-                  <div className="wvenue">{venue.trim() || template.venue}</div>
+                  <div className="wvenue">
+                    {venueLine.primary}
+                    {venueLine.secondary && (
+                      <span className="wpen-sub">{venueLine.secondary}</span>
+                    )}
+                  </div>
                 </>
               ) : (
                 <>
                   <div className="po">✦ ❋ ✦</div>
                   <div className="pk">{kickerText}</div>
-                  <div className="pn">{couple.trim() || template.couple}</div>
-                  <div className="pd">{date.trim() || template.date}</div>
-                  <div className="wvenue">{venue.trim() || template.venue}</div>
+                  <div className="pn">
+                    {coupleLine.primary}
+                    {coupleLine.secondary && (
+                      <span className="wpen-sub">{coupleLine.secondary}</span>
+                    )}
+                  </div>
+                  <div className="pd">
+                    {dateLine.primary}
+                    {dateLine.secondary && (
+                      <span className="wpen-sub">{dateLine.secondary}</span>
+                    )}
+                  </div>
+                  <div className="wvenue">
+                    {venueLine.primary}
+                    {venueLine.secondary && (
+                      <span className="wpen-sub">{venueLine.secondary}</span>
+                    )}
+                  </div>
+                  {isHindi && (
+                    <div className="wphindi-note">
+                      सपरिवार सादर निमंत्रण • Warmly Invited
+                    </div>
+                  )}
                 </>
               )}
 
@@ -118,7 +163,7 @@ export function TemplatePreviewModal({
                         className={`wpwebtab${activeEventIdx === idx ? " active" : ""}`}
                         onClick={() => setActiveEventIdx(idx)}
                       >
-                        {ev}
+                        {formatEventLabel(ev)}
                       </button>
                     ))}
                   </div>
@@ -128,8 +173,10 @@ export function TemplatePreviewModal({
                     onClick={() => setRsvpSent(true)}
                   >
                     {rsvpSent
-                      ? "RSVP Confirmed ✓"
-                      : `RSVP for ${template.events[activeEventIdx]}`}
+                    ? isHindi
+                    ? "उपस्थिति दर्ज ✓ RSVP Confirmed"
+                    : "RSVP Confirmed ✓"
+                    : `${isHindi ? "RSVP करें" : "RSVP for"} ${template.events[activeEventIdx]}`}
                   </button>
                 </div>
               )}

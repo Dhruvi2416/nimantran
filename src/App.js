@@ -226,8 +226,8 @@ function App() {
             categorySlug={route.categorySlug}
             subcategorySlug={route.subSlug}
             cartIds={cartIds}
-            onPreviewTemplate={(template, category) =>
-              setPreviewState({ template, category })
+            onPreviewTemplate={(template, category, preferredLanguage) =>
+              setPreviewState({ template, category, preferredLanguage })
             }
             onAddToCart={handleAddToCart}
           />
@@ -271,6 +271,7 @@ function App() {
       <TemplatePreviewModal
         template={previewState?.template || null}
         categoryMeta={previewState?.category || null}
+        preferredLanguage={previewState?.preferredLanguage}
         inCart={
           previewState?.template ? cartIds.has(previewState.template.id) : false
         }
