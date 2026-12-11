@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/Dhruvi2416/nimantran#readme",
   "dependencies": {
+    "firebase": "^13.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
